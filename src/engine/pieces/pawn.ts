@@ -24,14 +24,13 @@ export default class Pawn extends Piece {
         for (const [i,j] of directions) {
             var newMove: Square = new Square(actual.row + i, actual.col + j);
             if (0 <= newMove.row && newMove.row <= 8 && 0 <= newMove.col && newMove.col <= 8) {
-                if (k > 1) {
-                    if (board.getPiece(newMove) == null) {
-                        availableMoves.push(newMove);
-                    }
-                } else {
+                if (k <= 1) {
                     if (board.getPiece(newMove) != null) {
                         availableMoves.push(newMove);
                     }
+                } else if (board.getPiece(newMove) == null) {
+                    if(k==2) availableMoves.push(newMove);
+                    else if(board.getPiece(new Square(actual.row + i -1, actual.col + j))) availableMoves.push(newMove);
                 }
             }
             k++;
