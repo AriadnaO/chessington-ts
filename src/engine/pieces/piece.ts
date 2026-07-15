@@ -17,4 +17,20 @@ export default class Piece {
         const currentSquare = board.findPiece(this);
         board.movePiece(currentSquare, newSquare);
     }
+    public getMoveswithDirection(board: Board, directions: Array<[number,number]>) {
+        var availableMoves : Array<Square> = new Array();
+        var actual : Square = board.findPiece(this);
+        for (const [i, j] of directions) {
+            for(let step= 1; step<8;step++) {
+                var newRow = actual.row + i*step;
+                var newCol = actual.col + j*step;
+                if (newRow < 0 || newRow >= 8 || newCol< 0 || newCol>= 8)
+                    break;
+                var newMove:Square = new Square(newRow, newCol);
+                availableMoves.push(newMove);
+                if(board.getPiece(newMove)!= null) break;
+            }
+        }
+        return availableMoves;
+    }
 }
