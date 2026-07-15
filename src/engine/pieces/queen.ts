@@ -8,6 +8,7 @@ export default class Queen extends Piece {
     }
 
     public getAvailableMoves(board: Board) {
-        return new Array(0);
+        const directions: Array<[number,number]> = [[-1,-1],[-1,1],[1,-1],[1,1],[0,-1],[0,1],[-1,0],[1,0]];
+        return super.getMoveswithDirection(board, directions);
     }
 }
