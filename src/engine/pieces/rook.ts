@@ -10,6 +10,6 @@ export default class Rook extends Piece {
 
     public getAvailableMoves(board: Board) {
         const directions: Array<[number,number]> = [[0,-1],[0,1],[-1,0],[1,0]];
-        return super.getMoveswithDirection(board, directions);
+        return super.getMoveswithDirections(board, directions, true);
     }
 }

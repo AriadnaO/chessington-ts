@@ -17,8 +17,8 @@ export default class Piece {
         const currentSquare = board.findPiece(this);
         board.movePiece(currentSquare, newSquare);
     }
-    public getMoveswithDirection(board: Board, directions: Array<[number,number]>) {
-        var availableMoves : Array<Square> = new Array();
+    public getMoveswithLongStep(board: Board, directions: Array<[number,number]>) {
+        var availableMoves : Array<Square> = [];
         var actual : Square = board.findPiece(this);
         for (const [i, j] of directions) {
             for(let step= 1; step<8;step++) {
@@ -32,5 +32,23 @@ export default class Piece {
             }
         }
         return availableMoves;
+    }
+    public getMovesWithSingleStep(board: Board, directions: Array<[number,number]>) {
+        var availableMoves : Array<Square> = [];
+        const actual: Square = board.findPiece(this);
+        for (const [i, j] of directions) {
+            var newRow = actual.row + i;
+            var newCol = actual.col + j;
+            if (newRow < 0 || newRow >= 8 || newCol< 0 || newCol>= 8)
+                break;
+            var newMove:Square = new Square(newRow, newCol);
+            availableMoves.push(newMove);
+            if(board.getPiece(newMove)!= null) break;
+            }
+        return availableMoves;
+    }
+    public getMoveswithDirections(board: Board, directions: Array<[number,number]>, longStep:boolean) {
+        if (longStep) return this.getMoveswithLongStep(board, directions);
+        else return this.getMovesWithSingleStep(board, directions);
     }
 }

@@ -9,6 +9,6 @@ export default class Bishop extends Piece {
 
     public getAvailableMoves(board: Board) {
         const directions: Array<[number,number]> = [[-1,-1],[-1,1],[1,-1],[1,1]];
-        return super.getMoveswithDirection(board, directions);
+        return super.getMoveswithDirections(board, directions,true);
     }
 }
