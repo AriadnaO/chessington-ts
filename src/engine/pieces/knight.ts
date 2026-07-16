@@ -8,6 +8,7 @@ export default class Knight extends Piece {
     }
 
     public getAvailableMoves(board: Board) {
-        return new Array(0);
+        const directions: Array<[number,number]> = [[1,2],[1,-2],[-1,2],[-1,-2],[2,1],[2,-1],[-2,1],[-2,-1]];
+        return super.getMoveswithDirections(board, directions, false);
     }
 }
